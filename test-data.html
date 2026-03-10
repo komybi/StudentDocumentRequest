@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Data Status</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>Student Records System - Data Status</h1>
+    
+    <div id="status"></div>
+    
+    <h2>Actions:</h2>
+    <button onclick="loadSampleData()">Load Sample Data</button>
+    <button onclick="clearData()">Clear All Data</button>
+    <button onclick="goToApp()">Go to Application</button>
+    
+    <h2>Current Data:</h2>
+    <pre id="dataDisplay"></pre>
+
+    <script>
+        function checkData() {
+            const data = localStorage.getItem('university_requests');
+            const statusDiv = document.getElementById('status');
+            const dataDiv = document.getElementById('dataDisplay');
+            
+            if (data) {
+                const parsed = JSON.parse(data);
+                const totalRequests = Object.values(parsed).reduce((sum, arr) => sum + arr.length, 0);
+                
+                statusDiv.innerHTML = `
+                    <div class="status success">
+                        ✅ Data found in localStorage! 
+                        Total requests: ${totalRequests}
+                        <br>- Clearance: ${parsed.clearance?.length || 0}
+                        <br>- Documents: ${parsed.document?.length || 0}
+                        <br>- ID Replacement: ${parsed.idReplacement?.length || 0}
+                        <br>- Cost Share: ${parsed.costShare?.length || 0}
+                    </div>
+                `;
+                
+                dataDiv.textContent = JSON.stringify(parsed, null, 2);
+            } else {
+                statusDiv.innerHTML = `
+                    <div class="status error">
+                        ❌ No data found in localStorage. Click "Load Sample Data" to add sample requests.
+                    </div>
+                `;
+                dataDiv.textContent = 'No data available';
+            }
+        }
+        
+        function loadSampleData() {
+            const sampleData = {
+                clearance: [
+                    {
+                        id: "CLR-001",
+                        studentName: "John Student",
+                        studentId: "STD001",
+                        email: "student@example.com",
+                        phoneNumber: "+251911234567",
+                        department: "Computer Science",
+                        program: "BSc Computer Science",
+                        dateSubmitted: new Date().toISOString(),
+                        status: "Submitted",
+                        libraryStatus: "Cleared",
+                        dormitoryStatus: "Pending",
+                        cafeteriaStatus: "Cleared",
+                        financeStatus: "Pending",
+                        laboratoryStatus: "Cleared",
+                        learningResourcesStatus: "Pending"
+                    },
+                    {
+                        id: "CLR-002",
+                        studentName: "Alice Johnson",
+                        studentId: "STD002",
+                        email: "alice@example.com",
+                        phoneNumber: "+251912345678",
+                        department: "Business Administration",
+                        program: "BBA",
+                        dateSubmitted: new Date().toISOString(),
+                        status: "Processing",
+                        libraryStatus: "Cleared",
+                        dormitoryStatus: "Cleared",
+                        cafeteriaStatus: "Cleared",
+                        financeStatus: "Cleared",
+                        laboratoryStatus: "Cleared",
+                        learningResourcesStatus: "Cleared"
+                    }
+                ],
+                document: [
+                    {
+                        id: "DOC-001",
+                        studentName: "Bob Smith",
+                        studentId: "STD003",
+                        email: "bob@example.com",
+                        phoneNumber: "+251913456789",
+                        department: "Engineering",
+                        program: "BSc Civil Engineering",
+                        dateSubmitted: new Date().toISOString(),
+                        status: "Verifying Payment",
+                        documentType: "Transcript",
+                        purpose: "Job Application",
+                        deliveryMethod: "Email",
+                        paymentMethod: "Telebirr",
+                        paymentReceipt: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==",
+                        revenueStatus: "Pending"
+                    },
+                    {
+                        id: "DOC-002",
+                        studentName: "Carol White",
+                        studentId: "STD004",
+                        email: "carol@example.com",
+                        phoneNumber: "+251914567890",
+                        department: "Medicine",
+                        program: "MBBS",
+                        dateSubmitted: new Date().toISOString(),
+                        status: "Approved",
+                        documentType: "Degree Certificate",
+                        purpose: "Higher Education",
+                        deliveryMethod: "Postal Service",
+                        postalAddress: {
+                            street: "123 University Ave",
+                            city: "Addis Ababa",
+                            country: "Ethiopia",
+                            postalCode: "1000"
+                        },
+                        paymentMethod: "Bank Transfer",
+                        paymentReceipt: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==",
+                        revenueStatus: "Approved",
+                        officialReceipt: "REC-12345"
+                    }
+                ],
+                idReplacement: [
+                    {
+                        id: "IDR-001",
+                        studentName: "David Brown",
+                        studentId: "STD005",
+                        email: "david@example.com",
+                        phoneNumber: "+251915678901",
+                        department: "Law",
+                        program: "LLB",
+                        dateSubmitted: new Date().toISOString(),
+                        status: "Payment Required",
+                        reason: "Lost ID Card",
+                        description: "ID card lost during campus event",
+                        paymentMethod: "Telebirr",
+                        paymentReceipt: null,
+                        revenueStatus: "Pending"
+                    },
+                    {
+                        id: "IDR-002",
+                        studentName: "Eva Davis",
+                        studentId: "STD006",
+                        email: "eva@example.com",
+                        phoneNumber: "+251916789012",
+                        department: "Economics",
+                        program: "BSc Economics",
+                        dateSubmitted: new Date().toISOString(),
+                        status: "Processing",
+                        reason: "Damaged ID",
+                        description: "ID card damaged beyond recognition",
+                        paymentMethod: "CBE Birr",
+                        paymentReceipt: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==",
+                        revenueStatus: "Approved",
+                        officialReceipt: "REC-23456",
+                        estimatedDeliveryDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
+                    }
+                ],
+                costShare: [
+                    {
+                        id: "CST-001",
+                        studentName: "Frank Miller",
+                        studentId: "STD007",
+                        email: "frank@example.com",
+                        phoneNumber: "+251917890123",
+                        department: "Architecture",
+                        program: "B.Arch",
+                        dateSubmitted: new Date().toISOString(),
+                        status: "Verifying",
+                        amount: 5000,
+                        paymentMethod: "Bank Deposit",
+                        paymentReceipt: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==",
+                        financeReview: "Pending",
+                        financeDate: null
+                    },
+                    {
+                        id: "CST-002",
+                        studentName: "Grace Wilson",
+                        studentId: "STD008",
+                        email: "grace@example.com",
+                        phoneNumber: "+251918901234",
+                        department: "Pharmacy",
+                        program: "BPharm",
+                        dateSubmitted: new Date().toISOString(),
+                        status: "Verified",
+                        amount: 7500,
+                        paymentMethod: "CBE Birr",
+                        paymentReceipt: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==",
+                        financeReview: "Verified",
+                        financeDate: new Date().toISOString()
+                    }
+                ]
+            };
+            
+            localStorage.setItem('university_requests', JSON.stringify(sampleData));
+            alert('Sample data loaded successfully!');
+            checkData();
+        }
+        
+        function clearData() {
+            if (confirm('Are you sure you want to clear all data?')) {
+                localStorage.removeItem('university_requests');
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                alert('All data cleared!');
+                checkData();
+            }
+        }
+        
+        function goToApp() {
+            window.open('http://localhost:5000', '_blank');
+        }
+        
+        // Check data on page load
+        checkData();
+    </script>
+</body>
+</html>
